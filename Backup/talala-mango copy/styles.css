@@ -1,0 +1,532 @@
+/* ===== Talala Gir Kesar Mango — Premium CSS ===== */
+:root{
+  --mango:#F4B400;
+  --mango-2:#FFD24A;
+  --orange:#FB8C00;
+  --orange-2:#E65100;
+  --leaf:#2E7D32;
+  --leaf-2:#1B5E20;
+  --leaf-soft:#A5D6A7;
+  --cream:#FFF8EC;
+  --cream-2:#FBF1DC;
+  --soil:#5D3A1A;
+  --soil-2:#8B5A2B;
+  --ink:#1F1B14;
+  --muted:#6E6452;
+  --white:#ffffff;
+  --grad-sun: linear-gradient(135deg,#F4B400 0%,#FB8C00 50%,#E65100 100%);
+  --grad-leaf: linear-gradient(135deg,#2E7D32,#66BB6A);
+  --grad-soft: linear-gradient(180deg,#FFF8EC 0%,#FBF1DC 100%);
+  --shadow-sm: 0 4px 14px rgba(93,58,26,.08);
+  --shadow-md: 0 14px 40px rgba(93,58,26,.14);
+  --shadow-lg: 0 30px 80px rgba(93,58,26,.18);
+  --glow: 0 0 60px rgba(244,180,0,.35);
+  --radius: 22px;
+  --radius-sm: 14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Hind Vadodara','Mukta Vaani',system-ui,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(1200px,92%);margin:0 auto}
+.text-center{text-align:center}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.gradient-text{
+  background:var(--grad-sun);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.eyebrow{
+  display:inline-block;font-weight:700;letter-spacing:.08em;
+  color:var(--leaf);text-transform:uppercase;font-size:.8rem;
+  padding:.5rem 1rem;border-radius:999px;background:rgba(46,125,50,.08);
+  margin-bottom:1rem;
+}
+.section{padding:6rem 0;position:relative}
+.section__title{
+  font-family:'Mukta Vaani','Rasa',serif;
+  font-weight:800;font-size:clamp(2rem,4.5vw,3.4rem);
+  line-height:1.15;margin-bottom:1.2rem;color:var(--ink);
+}
+.section-subtitle{
+  max-width:65ch;
+  margin:0 auto;
+  color:var(--muted);
+  font-size:1.06rem;
+}
+.lead{font-size:1.15rem;color:var(--muted);margin-bottom:1.5rem;max-width:60ch}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.align-center{align-items:center}
+
+/* ===== Buttons ===== */
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.95rem 1.7rem;border-radius:999px;font-weight:700;
+  font-family:inherit;font-size:1rem;cursor:pointer;border:none;
+  transition:all .35s cubic-bezier(.2,.8,.2,1);
+  position:relative;overflow:hidden;white-space:nowrap;
+}
+.btn--primary{background:var(--grad-sun);color:#fff;box-shadow:var(--shadow-md),var(--glow)}
+.btn--primary:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg),0 0 80px rgba(244,180,0,.5)}
+.btn--whatsapp{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 14px 40px rgba(37,211,102,.35)}
+.btn--whatsapp:hover{transform:translateY(-3px);box-shadow:0 20px 60px rgba(37,211,102,.5)}
+.btn--outline{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn--outline:hover{background:var(--ink);color:#fff}
+.btn--lg{padding:1.2rem 2.2rem;font-size:1.1rem}
+
+/* ===== Navbar ===== */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  padding:.9rem 0;transition:all .3s ease;
+  backdrop-filter:blur(12px);background:rgba(255,248,236,.7);
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{background:rgba(255,248,236,.92);box-shadow:var(--shadow-sm);border-bottom-color:rgba(93,58,26,.08)}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav__logo{display:flex;align-items:center;gap:.6rem;font-weight:800}
+.logo-mark{font-size:1.8rem;filter:drop-shadow(0 4px 8px rgba(244,180,0,.4))}
+.logo-text{line-height:1.05;font-family:'Mukta Vaani'}
+.logo-text small{font-size:.7rem;font-weight:600;color:var(--orange)}
+.nav__links{display:flex;gap:1.6rem}
+.nav__links a{font-weight:600;color:var(--ink);position:relative;padding:.3rem 0;transition:color .2s}
+.nav__links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--grad-sun);transition:width .3s}
+.nav__links a:hover{color:var(--orange-2)}
+.nav__links a:hover::after{width:100%}
+.nav__cta{
+  background:var(--grad-sun);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-weight:700;box-shadow:var(--shadow-sm);transition:transform .3s;
+}
+.nav__cta:hover{transform:translateY(-2px)}
+.nav__burger{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding-top:90px}
+.hero__bg{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  transform:scale(1.05);animation:slowZoom 20s ease-in-out infinite alternate;
+}
+@keyframes slowZoom{to{transform:scale(1.15)}}
+.hero__overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(31,27,20,.55) 0%,rgba(91,58,26,.35) 50%,rgba(244,180,0,.25) 100%);
+}
+.sun-rays{
+  position:absolute;top:-20%;left:-10%;width:80%;height:120%;pointer-events:none;
+  background:radial-gradient(ellipse at top left,rgba(255,224,130,.55),transparent 60%);
+  mix-blend-mode:screen;animation:sunPulse 6s ease-in-out infinite alternate;
+}
+@keyframes sunPulse{to{opacity:.7}}
+.hero__content{position:relative;z-index:2;color:#fff;padding:3rem 0;max-width:900px}
+.badge-pill{
+  display:inline-block;padding:.5rem 1.1rem;border-radius:999px;
+  background:rgba(255,255,255,.18);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.3);font-weight:600;font-size:.9rem;
+  margin-bottom:1.4rem;
+}
+.hero__title{
+  font-family:'Mukta Vaani','Rasa',serif;font-weight:800;
+  font-size:clamp(2.4rem,6vw,5.2rem);line-height:1.05;
+  margin-bottom:1.2rem;text-shadow:0 6px 30px rgba(0,0,0,.3);
+}
+.hero__sub{font-size:clamp(1.2rem,2.2vw,1.6rem);font-weight:600;margin-bottom:.6rem;color:#FFE9A8}
+.hero__tag{font-size:1.1rem;opacity:.92;margin-bottom:2rem}
+.hero__cta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.2rem}
+.hero__farmer{
+  display:inline-flex;gap:1rem;align-items:center;
+  background:rgba(255,255,255,.15);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.25);
+  padding:.9rem 1.4rem;border-radius:999px;margin-bottom:1.6rem;
+}
+.farmer-avatar{
+  width:48px;height:48px;border-radius:50%;
+  background:var(--grad-sun);display:grid;place-items:center;font-size:1.4rem;
+  box-shadow:0 6px 20px rgba(244,180,0,.5);
+}
+.farmer-name{font-weight:700;font-size:1.05rem}
+.farmer-phone{display:block;color:#FFE9A8;font-weight:600}
+.hero__badges{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{
+  background:rgba(255,255,255,.92);color:var(--leaf-2);
+  padding:.5rem 1rem;border-radius:999px;font-weight:600;font-size:.88rem;
+  box-shadow:var(--shadow-sm);
+}
+.hero__scroll{
+  position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+  color:#fff;font-size:1.5rem;animation:bob 1.6s ease-in-out infinite;z-index:2;
+}
+@keyframes bob{50%{transform:translate(-50%,10px)}}
+
+/* ===== About ===== */
+.about{background:var(--grad-soft)}
+.ticks{list-style:none;display:grid;gap:.8rem;margin-top:1rem}
+.ticks li{
+  background:#fff;padding:1rem 1.2rem;border-radius:var(--radius-sm);
+  font-weight:600;box-shadow:var(--shadow-sm);
+  border-left:4px solid var(--mango);
+}
+.about__img{position:relative}
+.about__img img{border-radius:var(--radius);box-shadow:var(--shadow-lg);aspect-ratio:1/1;object-fit:cover}
+.about__chip{
+  position:absolute;bottom:20px;left:20px;
+  padding:.7rem 1.2rem;border-radius:999px;font-weight:700;color:var(--leaf-2);
+}
+.about-features{
+  margin-top:2.5rem;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.3rem;
+}
+.feature-card{
+  padding:1.6rem;
+  border-radius:var(--radius);
+  border:1px solid rgba(255,255,255,.85);
+  position:relative;
+  overflow:hidden;
+  transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.feature-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(130deg,rgba(255,210,74,.12),rgba(46,125,50,.1));
+  z-index:0;
+}
+.feature-card>*{position:relative;z-index:1}
+.feature-card:hover{
+  transform:translateY(-8px);
+  box-shadow:var(--shadow-lg);
+  border-color:rgba(244,180,0,.55);
+}
+.feature-icon{
+  width:62px;
+  height:62px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  font-size:1.7rem;
+  background:rgba(255,255,255,.7);
+  margin-bottom:.9rem;
+  box-shadow:var(--shadow-sm);
+}
+.feature-card h3{
+  font-family:'Mukta Vaani';
+  font-size:1.2rem;
+  margin-bottom:.45rem;
+}
+.feature-card p{color:var(--muted)}
+
+/* ===== Glass ===== */
+.glass{
+  background:rgba(255,255,255,.7);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.6);
+  box-shadow:var(--shadow-md);
+}
+
+/* ===== Product ===== */
+.product{background:#fff;overflow:hidden}
+.leaf-bg{
+  position:absolute;inset:0;opacity:.04;pointer-events:none;
+  background-image:radial-gradient(circle at 20% 30%,var(--leaf) 2px,transparent 3px),
+                   radial-gradient(circle at 70% 70%,var(--orange) 2px,transparent 3px);
+  background-size:80px 80px;
+}
+.product__card{
+  display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:var(--radius);
+  overflow:hidden;margin-top:3rem;
+}
+.product__media{position:relative;background:var(--cream-2)}
+.product__media img{width:100%;height:100%;object-fit:cover;min-height:420px;transition:transform .8s}
+.product__card:hover .product__media img{transform:scale(1.05)}
+.grade-badge{
+  position:absolute;top:20px;left:20px;
+  background:var(--grad-sun);color:#fff;padding:.5rem 1rem;border-radius:999px;
+  font-weight:800;box-shadow:var(--shadow-md);
+}
+.product__info{padding:2.5rem}
+.product__info h3{font-family:'Mukta Vaani';font-size:1.8rem;margin-bottom:.4rem}
+.specs{list-style:none;display:grid;gap:.7rem;margin:1.4rem 0 1.8rem;border-top:1px dashed rgba(93,58,26,.2);padding-top:1.2rem}
+.specs li{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px dashed rgba(93,58,26,.15)}
+.specs span{color:var(--muted)}
+.specs strong{color:var(--ink)}
+.product__cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.packaging-card,
+.season-card{
+  margin-top:1.3rem;
+  padding:1.6rem;
+  border-radius:var(--radius);
+  background:linear-gradient(135deg,rgba(255,248,236,.88),rgba(255,255,255,.82));
+  border:1px solid rgba(244,180,0,.35);
+  box-shadow:var(--shadow-md);
+}
+.packaging-card h3,
+.season-card h3{
+  font-family:'Mukta Vaani';
+  margin-bottom:.45rem;
+}
+.packaging-card p,
+.season-card p{color:var(--muted)}
+.packaging-badges{
+  margin-top:1rem;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.7rem;
+}
+.packaging-badges span{
+  padding:.52rem .95rem;
+  border-radius:999px;
+  background:rgba(46,125,50,.1);
+  color:var(--leaf-2);
+  font-weight:700;
+  border:1px solid rgba(46,125,50,.16);
+}
+.season-card{
+  position:relative;
+  overflow:hidden;
+}
+.season-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  padding:1px;
+  background:linear-gradient(120deg,rgba(255,210,74,.8),rgba(37,211,102,.4),rgba(251,140,0,.6));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+}
+.season-cta{
+  margin-top:1.1rem;
+  display:flex;
+  gap:.7rem;
+  flex-wrap:wrap;
+}
+
+/* ===== Benefits ===== */
+.benefits{background:var(--grad-soft)}
+.benefits .grid-3{margin-top:3rem}
+.benefit-card{
+  background:#fff;padding:2rem 1.6rem;border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);transition:all .35s ease;border:1px solid rgba(93,58,26,.05);
+  position:relative;overflow:hidden;
+}
+.benefit-card::before{
+  content:"";position:absolute;inset:0;background:var(--grad-sun);opacity:0;transition:opacity .35s;z-index:0;
+}
+.benefit-card>*{position:relative;z-index:1}
+.benefit-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.benefit-card .ic{
+  width:62px;height:62px;border-radius:18px;background:var(--cream-2);
+  display:grid;place-items:center;font-size:1.8rem;margin-bottom:1rem;
+  transition:all .35s;
+}
+.benefit-card:hover .ic{background:#fff;transform:rotate(-6deg) scale(1.05)}
+.benefit-card h4{font-family:'Mukta Vaani';font-size:1.15rem;margin-bottom:.4rem}
+.benefit-card p{color:var(--muted);font-size:.95rem}
+
+/* ===== Health ===== */
+.health{background:linear-gradient(135deg,#FFF8EC 0%,#E8F5E9 100%)}
+.health-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.health-card{padding:1.4rem;border-radius:var(--radius-sm);text-align:center}
+.health-card .ic{font-size:2rem;margin-bottom:.5rem}
+.health-card h4{font-size:1rem;margin-bottom:.2rem}
+.health-card p{font-size:.85rem;color:var(--muted)}
+.round-img{border-radius:var(--radius);box-shadow:var(--shadow-lg);aspect-ratio:1/1;object-fit:cover}
+.gift-banner{
+  margin-top:1.7rem;
+  border-radius:var(--radius);
+  padding:1.4rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  background:linear-gradient(130deg,rgba(255,224,130,.65),rgba(255,248,236,.9),rgba(165,214,167,.55));
+  box-shadow:0 16px 46px rgba(251,140,0,.18);
+}
+.gift-banner h3{
+  font-family:'Mukta Vaani';
+  margin-bottom:.2rem;
+}
+.gift-banner p{color:#6f5c43}
+
+/* ===== Process Timeline ===== */
+.process{background:#fff}
+.timeline{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem;
+  position:relative;
+}
+.timeline::before{
+  content:"";position:absolute;top:38px;left:8%;right:8%;height:3px;
+  background:repeating-linear-gradient(to right,var(--mango) 0 12px,transparent 12px 22px);
+  z-index:0;
+}
+.t-step{text-align:center;position:relative;z-index:1}
+.t-ic{
+  width:80px;height:80px;border-radius:50%;background:var(--grad-sun);
+  color:#fff;display:grid;place-items:center;font-size:2rem;margin:0 auto 1rem;
+  box-shadow:0 12px 30px rgba(244,180,0,.4);
+  transition:transform .3s;
+}
+.t-step:hover .t-ic{transform:translateY(-6px) scale(1.05)}
+.t-step h4{font-family:'Mukta Vaani';font-size:1.1rem;margin-bottom:.3rem}
+.t-step p{color:var(--muted);font-size:.92rem}
+
+/* ===== Gallery ===== */
+.gallery{background:var(--cream)}
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:1rem;margin-top:3rem;
+}
+.g-item{
+  position:relative;border-radius:var(--radius-sm);overflow:hidden;
+  box-shadow:var(--shadow-sm);cursor:pointer;
+}
+.g-item::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 10%,rgba(72,44,15,.55) 100%);
+}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.g-item:hover img{transform:scale(1.12)}
+.g-item span{
+  position:absolute;left:14px;bottom:14px;
+  background:rgba(0,0,0,.55);color:#fff;padding:.4rem .9rem;
+  border-radius:999px;font-size:.85rem;font-weight:600;
+  backdrop-filter:blur(6px);
+  z-index:2;
+}
+
+/* ===== Testimonials ===== */
+.testimonials{background:linear-gradient(135deg,#FBF1DC,#FFF8EC)}
+.testimonials .grid-3{margin-top:3rem}
+.t-card{padding:2rem;border-radius:var(--radius)}
+.t-card{
+  border:1px solid rgba(255,255,255,.65);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.t-card:hover{
+  transform:translateY(-8px);
+  box-shadow:var(--shadow-lg);
+}
+.stars{color:var(--mango);font-size:1.1rem;letter-spacing:2px;margin-bottom:.8rem}
+.t-card p{font-style:italic;color:var(--ink);margin-bottom:1rem;font-size:1.02rem}
+.t-by{font-weight:700;color:var(--leaf-2)}
+
+/* ===== Order ===== */
+.order{background:#fff}
+.steps{margin-top:3rem}
+.step-card{
+  background:var(--cream);padding:2rem;border-radius:var(--radius);text-align:center;
+  border:2px dashed rgba(244,180,0,.4);transition:all .3s;
+}
+.step-card:hover{border-style:solid;background:#fff;box-shadow:var(--shadow-md);transform:translateY(-4px)}
+.step-num{
+  width:54px;height:54px;border-radius:50%;background:var(--grad-sun);color:#fff;
+  display:grid;place-items:center;font-size:1.4rem;font-weight:800;margin:0 auto 1rem;
+}
+.step-card h4{font-family:'Mukta Vaani';margin-bottom:.4rem}
+.order-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:3rem}
+
+/* ===== Guarantee ===== */
+.guarantee{padding:3rem 0;background:var(--grad-sun)}
+.g-banner{
+  display:flex;align-items:center;gap:1.6rem;justify-content:center;
+  color:#fff;text-align:left;flex-wrap:wrap;
+}
+.g-ic{font-size:3.4rem;filter:drop-shadow(0 6px 14px rgba(0,0,0,.2))}
+.g-banner h3{font-family:'Mukta Vaani';font-size:1.8rem;margin-bottom:.2rem}
+
+/* ===== Footer ===== */
+.footer{background:var(--ink);color:#E8DFC8;padding:4rem 0 1rem;margin-top:0}
+.footer h5{font-family:'Mukta Vaani';color:#fff;margin-bottom:.8rem;font-size:1.05rem}
+.footer p,.footer a{font-size:.95rem;color:#C9BFA3}
+.footer .nav__logo{color:#fff}
+.footer .logo-text small{color:var(--mango)}
+.social{display:flex;gap:.6rem;margin-top:1rem}
+.social a{
+  width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);
+  display:grid;place-items:center;font-size:1.1rem;transition:all .3s;
+}
+.social a:hover{background:var(--grad-sun);transform:translateY(-3px)}
+.copyright{
+  text-align:center;padding-top:2rem;margin-top:3rem;
+  border-top:1px solid rgba(255,255,255,.08);font-size:.88rem;color:#9C9078;
+}
+
+/* ===== Floating Order ===== */
+.float-order{
+  display:inline-flex;position:fixed;bottom:24px;right:24px;
+  background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;
+  padding:.95rem 1.6rem;border-radius:999px;font-weight:700;z-index:60;
+  box-shadow:0 14px 40px rgba(37,211,102,.5);
+  align-items:center;gap:.5rem;
+  animation:pulseFloat 2s ease-in-out infinite;
+}
+@keyframes pulseFloat{
+  0%,100%{transform:translateY(0);box-shadow:0 14px 40px rgba(37,211,102,.5)}
+  50%{transform:translateY(-3px);box-shadow:0 18px 45px rgba(37,211,102,.65)}
+}
+.toast{
+  position:fixed;
+  right:24px;
+  bottom:95px;
+  background:rgba(31,27,20,.95);
+  color:#fff;
+  border-radius:999px;
+  padding:.65rem 1rem;
+  font-weight:700;
+  opacity:0;
+  transform:translateY(16px);
+  pointer-events:none;
+  transition:all .3s ease;
+  z-index:70;
+}
+.toast.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ===== Reveal Animation ===== */
+.reveal{opacity:0;transform:translateY(30px);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+
+/* ===== Responsive ===== */
+@media (max-width:980px){
+  .nav__links{display:none}
+  .nav__cta{display:none}
+  .nav__burger{display:block}
+  .nav__links.open{
+    display:flex;position:absolute;top:100%;left:0;right:0;
+    background:#fff;flex-direction:column;padding:1.2rem;gap:.8rem;
+    box-shadow:var(--shadow-md);
+  }
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;gap:2rem}
+  .product__card{grid-template-columns:1fr}
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .timeline::before{display:none}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .health-grid{grid-template-columns:1fr}
+  .section{padding:4rem 0}
+  .hero{padding-top:80px}
+  .about-features{grid-template-columns:1fr}
+  .gift-banner{flex-direction:column;align-items:flex-start}
+  .float-order{right:16px;bottom:16px}
+  .toast{right:16px;bottom:78px}
+}
+@media (max-width:560px){
+  .hero__cta{flex-direction:column;align-items:stretch}
+  .hero__cta .btn{justify-content:center}
+  .gallery-grid{grid-template-columns:1fr;grid-auto-rows:220px}
+  .g-item[style]{grid-row:span 1 !important}
+  .product__info{padding:1.6rem}
+}
